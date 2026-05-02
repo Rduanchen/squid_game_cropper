@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAIA魷魚遊戲圖片小幫手</title>
+    <meta name="description" content="一個用來裁切與產生魷魚遊戲圖片的工具。">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Cropper.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <div class="container">
+        <header>
+            <h1>PAIA魷魚遊戲圖片小幫手</h1>
+            <p>上傳你的 <code>normal.png</code> 和 <code>hit.png</code>，以 46x91 比例進行裁切，最後匯出 ZIP 下載！</p>
+        </header>
+
+        <main class="upload-grid">
+            <!-- Normal Image Section -->
+            <div class="card glass">
+                <h2>普通狀態圖片 (Normal)</h2>
+                <p>上傳 <code>normal.png</code></p>
+                <div class="file-input-wrapper">
+                    <input type="file" id="normalInput" accept="image/png, image/jpeg, image/webp" />
+                    <label for="normalInput" class="btn">選擇檔案</label>
+                </div>
+                <div class="cropper-container">
+                    <img id="normalImage" src="" alt="Normal Image Preview" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Hit Image Section -->
+            <div class="card glass">
+                <h2>受擊狀態圖片 (Hit)</h2>
+                <p>上傳 <code>hit.png</code></p>
+                <div class="file-input-wrapper">
+                    <input type="file" id="hitInput" accept="image/png, image/jpeg, image/webp" />
+                    <label for="hitInput" class="btn">選擇檔案</label>
+                </div>
+                <div class="cropper-container">
+                    <img id="hitImage" src="" alt="Hit Image Preview" style="display: none;">
+                </div>
+            </div>
+        </main>
+
+        <div class="actions">
+            <button id="downloadBtn" class="btn btn-primary" disabled>匯出並下載 ZIP</button>
+        </div>
+    </div>
+
+    <!-- CDN Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+
+</html>
